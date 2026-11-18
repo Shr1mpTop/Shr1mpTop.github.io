@@ -1,0 +1,6 @@
+# build output (site publishes from repo root, dist/ is a local artifact)
+dist/
+# dependencies
+node_modules/
+# local reference material (pretext demo pages kept for offline study)
+_pretext-demos-ref/
