@@ -1,5 +1,7 @@
 # Zhili He - Personal Academic and Professional Website
 
+> 📍 本手册归属：《手册总目录》（E:\github\手册总目录.md，相对路径 ../手册总目录.md）｜ 总手册：《运维手册》（E:\github\运维手册.md）。**改动本手册后必须同步更新《手册总目录》对应条目。**
+
 ## Overview
 
 This repository hosts the personal academic and professional website of Zhili He, a researcher specializing in distributed systems, blockchain technology, and artificial intelligence. The website serves as a comprehensive platform to showcase academic achievements, research interests, professional experience, and technical projects.
@@ -22,11 +24,14 @@ This repository hosts the personal academic and professional website of Zhili He
 - `index-es.html`: Spanish version.
 - `index-de.html`: German version.
 - `style.css`: Cascading Style Sheets for consistent styling across all pages.
-- `script.js`: JavaScript for interactive elements (if applicable).
+- `you.jpg`: Profile photo embedded in the hero section.
+- `HeZhili_CV.pdf` / `HeZhili_CV__English.pdf`: Downloadable CVs (Chinese / English).
+- `sitemap.xml` / `robots.txt`: Search-engine indexing files (the sitemap declares the six language pages).
+- `BingSiteAuth.xml` / `google1add93db64dbdf1c.html`: Search-console ownership verification (Bing / Google).
 
 ## Technologies Used
 
-- **Frontend**: HTML5, CSS3, JavaScript
+- **Frontend**: HTML5, CSS3 (static multi-page site, no runtime JavaScript)
 - **Deployment**: GitHub Pages
 - **Version Control**: Git
 
@@ -65,9 +70,12 @@ This website is deployed via GitHub Pages. To view the live site, visit [https:/
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License.
 
 ## Acknowledgments
 
-This website represents a culmination of rigorous academic pursuit and professional dedication in the fields of computer science and technology. All content is original and reflects the author's commitment to advancing knowledge in distributed systems, blockchain, and artificial intelligence.</content>
-<parameter name="filePath">e:\github\Shr1mpTop.github.io\README.md
+This website represents a culmination of rigorous academic pursuit and professional dedication in the fields of computer science and technology. All content is original and reflects the author's commitment to advancing knowledge in distributed systems, blockchain, and artificial intelligence.
+
+---
+
+> ✅ 最后核验：2026-11-18（手册治理代理对照《运维手册》§0/§2/§13.125 当前真实状态逐项核验；统一索引见《手册总目录》）
