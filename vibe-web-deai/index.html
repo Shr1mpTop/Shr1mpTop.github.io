@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibe 前端去 AI 味 18 条 · vibe-web-deai</title>
+<style>
+  body { margin:0; background:#f6f4ef; color:#1d1d1b; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 22px; margin: 8px 0 4px; }
+  .sub { color:#5a5a55; font-size: 13px; margin-bottom: 16px; }
+  a { color:#1f4fd8; }
+  pre { background:#fff; border:1px solid #ddd8cc; border-radius:8px; padding:14px; white-space:pre-wrap; word-break:break-word; font-size:13px; line-height:1.65; font-family: ui-monospace, Consolas, monospace; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap:10px; margin-top:16px; }
+  figure { margin:0; background:#fff; border:1px solid #ddd8cc; border-radius:8px; padding:6px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size:11px; color:#77726a; padding-top:4px; text-align:center; }
+  h2 { font-size: 17px; margin: 28px 0 6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Vibe 前端「去 AI 味」18 条</h1>
+  <div class="sub">vibe-web-deai · 技能全文 + 18 组「改前 → 改后」卡片图 · 源：抖音 @nk49_</div>
+  <p><a href="SKILL.md">下载原始 SKILL.md</a></p>
+  <h2>规则全文</h2>
+  <pre># Vibe 前端「去 AI 味」18 条（vibe-web-deai）
+
+**一句话核心**：AI 味的来源是「默认模板反射」——多余的说明、药丸标签、渐变发光、投影、emoji、编造数字、所有卡片一样大、所有间距一样、所有按钮一样黑。去 AI 味就是**做减法 + 让信息结构自己说话**：先删多余的信息和装饰，再让内容、关系、主次通过布局表达。
+
+源：`E:\github\vibe-web-skill\IMG_8732.PNG … IMG_8767.PNG`（按文件名顺序 2 张一组，共 18 组；每组的优化点名就是下面 18 条标题；下面是每张卡片的「改前 → 改后」具体描述和落地做法）。
+
+## 一、删信息：只留用户真需要的东西
+
+### 1. 删掉多余说明
+- **卡片例子**：寄快递表单。改前：标题「寄快递」下有一行副标题「填写以下信息，即可轻松完成寄件」；每个字段都带字段名 + 说明句（「寄到」+「请选择您想要寄送的收件地址」+ 下拉「寄到妈妈家」；「取件时间」+「快递员将在您选择的时间段内上门」+ 下拉「明天 9:00 来取」；「寄件方式」+「您可以选择最适合您的寄件方式」+ 两个选项「上门取件/自己送去」）；主按钮「下单寄件」下面还有一行「点击按钮后，您的寄件订单将会提交」。改后：只剩标题「寄快递」+ 两个下拉（值本身就是人话）+ 两个选项 + 按钮；所有副标题、字段名、说明句、按钮下提示全删。
+- **做法**：删掉卡片/表单顶部副标题、字段 label 下方的解释句、字段 label 本身（当选项值已经说明一切时）、按钮下方的提示语、空状态/加载中之外的一切「解释性小字」。判断标准：**删掉它，用户还能不能看懂并完成操作？** 能就删；只有真正有歧义或有风险的字段才保留一行提示。
+
+### 2. 删掉标题上的小标签
+- **卡片例子**：橙子商品卡。改前：橙子图下有一个药丸小标签「● FRESH DAILY」，下面才是标题「今天的橙子刚到」；描述上方还有一行英文小字「OUR ORANGES」，再下面「赣南脐橙，一箱 5 斤」。改后：删掉「FRESH DAILY」标签和「OUR ORANGES」小字，保留图 + 标题「今天的橙子刚到」+「赣南脐橙，一箱 5 斤」+「¥38」+「买一箱」。
+- **做法**：删掉标题上方的 eyebrow/眉题小字（英文装饰词、`NEW / HOT / 推荐` 之类的贴纸式小标签、`●` 前缀的 pill）。标题就是标题，直接说事；确实要分类时用正常的字段或筛选，不是贴装饰标签。
+
+### 3. 标签只给特别的信息
+- **卡片例子**：手作马克杯 2×2 商品网格（燕麦白 ¥128 / 雾粉 ¥148 / 黑釉 ¥168 / 陶土 ¥138）。改前：四个角标全都有——「热卖」「新品」「仅剩 1 只」「推荐」。改后：只保留「仅剩 1 只」（黑釉左上角，红底白字）；其余三个删掉。
+- **做法**：徽章/角标只给**稀缺或异常**的信息（仅剩 N 只、已售罄、限购、错误），每张卡最多一个；「热卖/新品/推荐/精选」这类人人有份的促销角标全删。配色上用单一强调色（如红），不要彩虹色角标。
+
+### 4. 文案写出用户的处境
+- **卡片例子**：洗护服务页。改前：巨大标题「重新定义 你的洗护体验」，价目 衬衫 ¥15 / 西装 ¥45 / 羽绒服 ¥58，主按钮「开启洁净之旅」。改后：标题「今晚送洗，明晚穿走」，按钮「叫人来取衣服」，价目不变。
+- **做法**：标题与按钮写**用户真实处境 + 具体结果/时间**，不写抽象品牌词（「重新定义」「体验」「之旅」「赋能」「美好」）。按钮写用户要做的动作或能得到的服务（叫人来取衣服 / 预约取件），不写口号式动宾。改前改后对照时先重写 headline 和 CTA。
+
+### 5. 删掉装饰用的 Emoji
+- **卡片例子**：番茄炒蛋菜谱卡。改前：标题「✨番茄炒蛋🎉」；步骤 1 🍅 番茄切块 2 分钟 / 2 🥚 鸡蛋打散 1 分钟 / 3 🔥 先炒鸡蛋 2 分钟 / 4 🍳 再炒番茄 5 分钟；按钮「👉 开始做 🚀」。改后：标题「番茄炒蛋」；步骤「1 番茄切块 2 分钟 … 4 再炒番茄 5 分钟」；按钮「开始做」。
+- **做法**：删掉标题、步骤文案、按钮里的装饰 emoji。只在 emoji 或图标**本身承载信息**时用（比如状态灯、图例、有语义的图标），且用正式的图标/SVG 而不是 emoji 字符。
+
+### 6. 删掉编造的数字
+- **卡片例子**：住宿列表「今晚住哪」两张卡：雪地木屋 ¥680、海边小屋 ¥560。改前：每张图上压一个黑色药丸「● 2,846 人在看」「● 6,315 人在看」。改后：两个数字角标都删掉，只剩图 + 名称 + 价格。
+- **做法**：不要编造浏览量、在线人数、好评数、销量等社会证明数字，也不要编造「已售 xx 份」；没有真实可核验的数据就不显示。真实数字要能说清来源（来自接口/统计）。
+
+## 二、让结构和内容自己说话
+
+### 7. 让布局表达关系
+- **卡片例子**：周末网球赛比分。改前：三行独立的描边结果行——「小满 6 : 3 阿杰」「可乐 4 : 6 大宝」「小满 6 : 4 大宝」（胜者橙圆，败者灰圆）。改后：一张两轮淘汰对阵树——顶部冠军「小满」（橙圆）；第二层「小满 6（橙）— 大宝 4（灰）」；底层四个叶子「小满 6 / 阿杰 3 / 可乐 4 / 大宝 6」；用直角连线连接，胜方路径橙色、败方灰色。
+- **做法**：有因果/晋级/层级/流程关系的数据不要拉平成列表：比赛 → 对阵树；组织/分类 → 树或分组；步骤 → 流程；进度 → 时间轴。用 CSS 伪元素画连线（边框拼 L 形）或 flex/grid 定位节点，颜色区分胜/负或主/次。
+
+### 8. 能用图就别用字
+- **卡片例子**：找车指引「车停哪了 B2」。改前：四条编号文字：「1 出电梯，往前直走」「2 走过两排车位，然后右转」「3 沿着靠墙的那排继续走」「4 从左往右数，第三个车位」，下面按钮「我找到车了」。改后：换成一张俯视停车场示意图——灰色车图标两排/三排排好，其中一辆高亮蓝色并标注「你的车」；左下角标注「电梯」；一条蓝色折线箭头从电梯画到那辆车；文字步骤和按钮全删。
+- **做法**：位置、路线、空间布局、结构关系用**示意图**（SVG 手绘或 CSS 拼的简图）代替文字清单：标出起点/地标、目标高亮、路径箭头、必要的文字标签（≤2 个词）。图能说清就不写步骤句。
+
+### 9. 把选择变成可视化操作
+- **卡片例子**：奶茶点单「今天怎么喝」。改前：三个下拉框「中杯 / 半糖 / 少冰」+ 按钮「加一杯，¥16」。改后：上排三张带杯型图的卡片「小杯 / 中杯 / 大杯」（选中的中杯有深色描边）；下面「半糖」一行 4 格分段条（2 格深、2 格浅），「少冰」一行 4 格（1 格深、3 格浅）；按钮保持「加一杯，¥16」。
+- **做法**：把「定性/等级/选择」类下拉框换成可视化控件：**带图选项卡**（有实物感就画/放小图，选中态描边加粗）或**分段格条**（N 格=档位，点哪格选哪档，颜色填充表示程度）；保留可访问性（按钮/radiogroup 语义、键盘可达、44px 触控）。
+
+### 10. 每一屏只突出一个重点
+- **卡片例子**：订座确认卡。改前：「今晚 19:00 / 小满面馆，2 位」+ 三行信息（地址 梧桐路 18 号 / 座位 靠窗 / 保留到 19:15）+ 2×2 四个同样黑的按钮「导航去店里 / 改时间 / 提前点菜 / 取消订位」。改后：顶部一张地图插画（图钉标位置）；「今晚 19:00」超大字；下面一行「小满面馆，梧桐路 18 号」；一个通栏黑色主按钮「导航去店里」；最下面三个次要操作变成小字文字链接，用细竖线分隔「改时间 | 提前点菜 | 取消订位」。
+- **做法**：每屏选**唯一主操作**：通栏实心深色按钮；其余操作降级为文字链接/次要按钮（更小、更浅、不加底色）；信息按重要性分层（时间这种关键信息放大，把可合并的信息行合并成一行副标题，删掉重复行）。不要出现两排同等重量的黑按钮。
+
+### 11. 别让卡片一样大
+- **卡片例子**：去哪看日出。改前：2×2 四张一样大的图卡「湖边（带本周推荐）/ 山顶 / 海边 / 沙漠」。改后：「湖边」变成通栏大图（左上角「本周推荐」标签，图下标注「湖边」）；下面一行三张小图并列「山顶 / 海边 / 沙漠」。
+- **做法**：有主次的条目不要用等大网格：推荐/主推项做 hero（通栏大图，约 16:10），其余做一排小缩略图；不给所有项同样尺寸。
+
+### 12. 别让间距都一样
+- **卡片例子**：早茶菜单。改前：标题「早茶」+ 蒸笼图；每个菜「虾饺皇 ¥32」占一行，下面的配料「鲜虾、笋丝」离菜名很远、和下一道菜的间距一样大。改后：菜名和价格同行（价右对齐），配料小字紧贴在菜名下面（约 2–4px），菜与菜之间拉开（约 20–24px），标题与列表之间加一条细分隔线。
+- **做法**：用间距做层级：**组内 2–4px、组间 16–24px、大分区 28–32px**；把名称+价格+说明当成一个整体贴近，不要全站统一的 `gap`/`margin`。用细分割线区分组时，线两侧留白大于组内间距。
+
+### 13. 别再框套框
+- **卡片例子**：周末开销。改前：外层卡片「周末开销 共 ¥600」+ 堆叠比例条（60% / 25% / 15%）；下面三行图例「住宿 ¥360 / 餐饮 ¥150 / 车费 ¥90」每一行又各套一个带圆角、描边和投影的白色小卡片。改后：同样比例条；图例三行直接放在大卡里——圆点 + 名称左对齐，金额右对齐，行与行之间只有一条细分隔线，没有内层小卡。
+- **做法**：一个区域只保留一层卡片容器；内部条目用**平铺 + 分隔线 + 留白**，不给每行再套 `border + border-radius + box-shadow`；嵌套卡片最多两层（浮层除外）。
+
+### 14. 去掉没用的阴影
+- **卡片例子**：今晚的课。改前：「今晚的课」下四节课（18:30 动感单车 / 19:00 流瑜伽 / 20:15 普拉提 / 21:00 拉伸放松）每一行是一个带投影的独立白色圆角小卡，右侧「约课」按钮也带投影；底部黑色按钮「看明天的课」。改后：一张平铺卡片，四行用细线分隔；「约课」按钮变成小的描边按钮；全部去掉投影。
+- **做法**：列表行、内层元素、普通卡片删掉 `box-shadow`；用 1px 分隔线 + 留白分层。阴影只留给浮在内容之上的层（弹窗、抽屉、菜单、下拉、toast），且只加一层柔和阴影。
+
+## 三、视觉克制
+
+### 15. 去掉渐变和发光
+- **卡片例子**：12 月电费。改前：「12 月电费」紫字；一大块紫色渐变卡片，白色大字「¥126.4」+「1 月 10 日前交」；行「用了多少 218 度 / 比上个月 少 12 度」；底部紫色渐变按钮「交电费」。改后：标题黑色；金额区改成浅灰纯色块，黑字「¥126.4」+「1 月 10 日前交」；两行数据不变；按钮改成实心黑「交电费」。
+- **做法**：去掉 `linear-gradient/radial-gradient/conic-gradient` 背景、文字渐变、霓虹发光（`box-shadow` 彩色光晕、`text-shadow` 发光）；改用**平涂的中性色面**（浅灰/米白）+ 深色文字 + 一个实心主按钮；强调色全页只用 1 个且面积小。
+
+### 16. 圆角别太圆
+- **卡片例子**：宠物洗澡「给豆包洗个澡」。改前：整张卡片圆角超大（约 32px）；「小型/中型/大型」「14:00/18:00/20:00」这些选项全是胶囊大圆角；图也是大圆角。改后：卡片圆角约 12px；选项变成小圆角矩形（约 8–10px）；主按钮圆角收敛，内容不变。
+- **做法**：定一套克制的圆角刻度：卡片 12px 左右、按钮/输入框 8–10px、小 chip 6–8px、图片随卡片；**不要全站胶囊化**（999px）——只在头像、状态点、真正的标签药丸上用。大圆角会显「软萌模板味」。
+
+### 17. 让设计呼应产品
+- **卡片例子**：电影票「雨停以后」。改前：通用卡片——顶部海报模糊图、标题「雨停以后」、四行表单式信息（日期 12 月 27 日 / 时间 19:40 / 影厅 3 号厅 / 座位 5 排 8 座）、底部黑按钮「出示票码」。改后：做成**票根**——顶部海报图；标题「雨停以后」；一行小字「12 月 27 日 19:40 3 号厅」；一条横向虚线撕口，两侧各挖一个半圆缺口；下面是超大号「5 排 8 座」；最下面是一条条形码（用重复竖条 CSS 画）；按钮去掉了。
+- **做法**：让界面形态模仿它代表的东西：票 → 缺口+虚线+大字座位+条码；账单 → 明细+合计；明信片/海报 → 满版图+大字；日历/日程 → 时间轴/格子。用 CSS 伪元素/渐变画缺口（`radial-gradient` 圆），虚线用 `dashed border`，条码用 `repeating-linear-gradient`。
+
+## 四、方法：给 AI 看「你喜欢的图」
+
+### 18. 给 AI 看喜欢的图
+- **卡片例子**：面包店「7 点，第一炉出来了」。改前：通用白卡——顶部面包图、下面两行黑字「7 点，第一炉出来了」、黑色按钮「给我留一个」。改后：整张卡变成暖奶油黄底的海报——深棕色大字标题「7 点，第一炉出来了」与面包产品图融为一体（面包大图压着文字下方、无限接近满版）；按钮变深棕色竖条「给我留一个」；配色统一为奶油黄/琥珀棕/深棕，整体像一张烘焙海报而不是模板卡片。
+- **做法**：开工前给 AI 明确的风格参考（1–3 张喜欢的图，或写清配色/字体气质/版式/材质的 mood），并说清「这张卡想让人联想到什么」（例：烘焙海报=暖色+大字+产品图+深色按钮）。没有参考图就自己先定一套统一的色板+字体+圆角再写页面；不要让模型默认回落到「白卡+图+黑按钮」。
+
+## 使用流程（做完/审页面前走一遍）
+
+1. **先删**：过第 1–6 条（说明、标题小标签、装饰 emoji、假数字、空话文案、泛滥标签）——能直接删的一律删。
+2. **再排**：过第 7–14 条（关系用布局、图代文字、选择可视化、单一主次、卡不等大、间距分组、去嵌套框、去阴影）。
+3. **最后收色**：过第 15–17 条（去渐变发光、圆角收敛、形态呼应产品）。
+4. **风格对齐**：第 18 条——有参考图就按参考图走，没有就自定统一风格并写下来。
+5. **自检清单（逐条问）**：有没有一行字删掉也不影响理解？有没有人人都有份的角标？是不是每行都套了描边卡？主按钮是不是有且只有一个？间距是不是全页一样？圆角是不是全都很大？有没有渐变/发光/阴影？有没有编造数字/装饰 emoji？标题和按钮是不是在说人话？整体气质像不像这个产品本身？
+6. **与其他规则的关系**：可访问性优先——触控目标 ≥44px、正文对比度 ≥4.5:1、必要的错误/状态/说明文字（如「请求超时」「仅剩 1 只」）不能为了简洁删掉；删的是**冗余和装饰**，不是必要信息。项目自有规范（DSH 的 `dsh-client-ui-ux` / `dsh-responsive-ui`、`E:\github\taste-skill`）与本技能叠加，冲突时保可访问性与功能正确。
+
+## 适用面
+
+任何 user-visible 前端：商品/表单/预约/票券类产品页、看板/仪表盘、列表与卡片、手机页与桌面页、原型与 DEMO。后端/CLI/数据结构不适用；但**文案规则（4、6、14）**和**信息层级规则（10、12）**同样适用于任何面向用户的界面文本与排版。
+</pre>
+  <h2>卡片图（36 张，每 2 张一组：改前 → 改后）</h2>
+  <div class="grid">
+<figure><img loading="lazy" src="IMG_8732.PNG" alt="IMG_8732.PNG"><figcaption>IMG_8732.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8733.PNG" alt="IMG_8733.PNG"><figcaption>IMG_8733.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8734.PNG" alt="IMG_8734.PNG"><figcaption>IMG_8734.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8735.PNG" alt="IMG_8735.PNG"><figcaption>IMG_8735.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8736.PNG" alt="IMG_8736.PNG"><figcaption>IMG_8736.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8737.PNG" alt="IMG_8737.PNG"><figcaption>IMG_8737.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8738.PNG" alt="IMG_8738.PNG"><figcaption>IMG_8738.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8739.PNG" alt="IMG_8739.PNG"><figcaption>IMG_8739.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8740.PNG" alt="IMG_8740.PNG"><figcaption>IMG_8740.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8741.PNG" alt="IMG_8741.PNG"><figcaption>IMG_8741.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8742.PNG" alt="IMG_8742.PNG"><figcaption>IMG_8742.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8743.PNG" alt="IMG_8743.PNG"><figcaption>IMG_8743.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8744.PNG" alt="IMG_8744.PNG"><figcaption>IMG_8744.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8745.PNG" alt="IMG_8745.PNG"><figcaption>IMG_8745.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8746.PNG" alt="IMG_8746.PNG"><figcaption>IMG_8746.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8747.PNG" alt="IMG_8747.PNG"><figcaption>IMG_8747.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8748.PNG" alt="IMG_8748.PNG"><figcaption>IMG_8748.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8749.PNG" alt="IMG_8749.PNG"><figcaption>IMG_8749.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8750.PNG" alt="IMG_8750.PNG"><figcaption>IMG_8750.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8751.PNG" alt="IMG_8751.PNG"><figcaption>IMG_8751.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8752.PNG" alt="IMG_8752.PNG"><figcaption>IMG_8752.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8753.PNG" alt="IMG_8753.PNG"><figcaption>IMG_8753.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8754.PNG" alt="IMG_8754.PNG"><figcaption>IMG_8754.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8755.PNG" alt="IMG_8755.PNG"><figcaption>IMG_8755.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8756.PNG" alt="IMG_8756.PNG"><figcaption>IMG_8756.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8757.PNG" alt="IMG_8757.PNG"><figcaption>IMG_8757.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8758.PNG" alt="IMG_8758.PNG"><figcaption>IMG_8758.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8759.PNG" alt="IMG_8759.PNG"><figcaption>IMG_8759.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8760.PNG" alt="IMG_8760.PNG"><figcaption>IMG_8760.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8761.PNG" alt="IMG_8761.PNG"><figcaption>IMG_8761.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8762.PNG" alt="IMG_8762.PNG"><figcaption>IMG_8762.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8763.PNG" alt="IMG_8763.PNG"><figcaption>IMG_8763.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8764.PNG" alt="IMG_8764.PNG"><figcaption>IMG_8764.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8765.PNG" alt="IMG_8765.PNG"><figcaption>IMG_8765.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8766.PNG" alt="IMG_8766.PNG"><figcaption>IMG_8766.PNG</figcaption></figure>
+<figure><img loading="lazy" src="IMG_8767.PNG" alt="IMG_8767.PNG"><figcaption>IMG_8767.PNG</figcaption></figure>
+  </div>
+</main>
+</body>
+</html>
